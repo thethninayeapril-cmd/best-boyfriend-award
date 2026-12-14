@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Best Boyfriend Award — For Bhone myint han 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-lightest: #f3f9ff;
+      --baby-blue: #dceeff;
+      --powder-blue: #bddcf8;
+      --lavender-blue: #e4ebff;
+      --sapphire: #234770;
+      --sapphire-deep: #152c49;
+      --sapphire-muted: #54759b;
+      --silver-blue: #9cbce0;
+      --accent-blue: #4a89dc;
+      --white-glass: rgba(255, 255, 255, 0.82);
+      --shadow-soft: 0 20px 50px rgba(35, 71, 112, 0.12);
+      --shadow-card: 0 12px 30px rgba(35, 71, 112, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--sapphire-deep);
+      background: linear-gradient(135deg, #eef6ff 0%, #dceeff 45%, #e6ecff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Background Hearts */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Opening Wax Seal Curtain */
+    #curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #eef7ff 0%, #cde4fc 55%, #b5d5f7 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+
+    #curtain-overlay.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 32px;
+      padding: 48px 36px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(35, 71, 112, 0.16);
+      position: relative;
+    }
+
+    .envelope-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 12px;
+    }
+
+    .envelope-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--sapphire-deep);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .envelope-sub {
+      color: var(--sapphire-muted);
+      font-size: 0.96rem;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .wax-seal-btn {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      background: radial-gradient(circle at 30% 30%, #7cb6f5, #3d78be 65%, #244c7c 100%);
+      color: #fff;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(45, 96, 158, 0.4), inset 0 2px 6px rgba(255,255,255,0.6);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: pulseSeal 2.2s infinite;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 16px 38px rgba(45, 96, 158, 0.5);
+    }
+
+    .wax-seal-btn span.heart {
+      font-size: 1.5rem;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74, 137, 220, 0.45), 0 12px 30px rgba(45, 96, 158, 0.38); }
+      50% { box-shadow: 0 0 0 16px rgba(74, 137, 220, 0), 0 12px 30px rgba(45, 96, 158, 0.38); }
+    }
+
+    /* Top Floating Toolbar */
+    .top-controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 100;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(156, 188, 224, 0.6);
+      color: var(--sapphire);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(35, 71, 112, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(35, 71, 112, 0.14);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 84px 20px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Certificate Section */
+    .certificate-wrapper {
+      background: linear-gradient(160deg, rgba(255,255,255,0.94) 0%, rgba(235,246,255,0.92) 100%);
+      border-radius: 32px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      margin-bottom: 56px;
+    }
+
+    .certificate-inner {
+      border: 2px solid var(--silver-blue);
+      border-radius: 22px;
+      padding: 48px 32px;
+      text-align: center;
+      position: relative;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.95), rgba(226, 241, 255, 0.45));
+    }
+
+    .certificate-inner::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(122, 165, 214, 0.55);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .crown-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e3f1ff, #bddcf8);
+      border: 2px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(74, 137, 220, 0.2);
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .cert-subtitle {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+    }
+
+    .cert-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.85rem, 4.5vw, 3.1rem);
+      font-weight: 900;
+      color: var(--sapphire-deep);
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .cert-presented {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--sapphire-muted);
+      margin-bottom: 8px;
+    }
+
+    .recipient-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--accent-blue);
+      display: inline-block;
+      padding: 0 28px 6px;
+      border-bottom: 2px solid var(--silver-blue);
+      margin-bottom: 22px;
+      text-shadow: 0 4px 14px rgba(74, 137, 220, 0.16);
+    }
+
+    .cert-body-text {
+      max-width: 650px;
+      margin: 0 auto 32px;
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: var(--sapphire);
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 28px;
+      padding-top: 20px;
+    }
+
+    .sig-block {
+      min-width: 170px;
+    }
+
+    .sig-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--sapphire-deep);
+      border-bottom: 1.5px solid var(--silver-blue);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .sig-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--sapphire-muted);
+      font-weight: 600;
+    }
+
+    .official-seal {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6ba8ec, #336eb3);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 3px double rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(51, 110, 179, 0.28);
+      transform: rotate(-8deg);
+    }
+
+    .official-seal span {
+      font-size: 1.25rem;
+      margin-bottom: 2px;
+    }
+
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      font-weight: 700;
+      color: var(--sapphire-deep);
+    }
+
+    .section-desc {
+      color: var(--sapphire-muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    /* Polaroid Memories Gallery */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 28px;
+      margin-bottom: 64px;
+    }
+
+    .polaroid-card {
+      background: #ffffff;
+      padding: 16px 16px 24px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(189, 220, 248, 0.65);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+    }
+
+    .polaroid-card:nth-child(1) { transform: rotate(-1.5deg); }
+    .polaroid-card:nth-child(2) { transform: rotate(1.2deg); }
+    .polaroid-card:nth-child(3) { transform: rotate(-1deg); }
+
+    .polaroid-card:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.02);
+      box-shadow: 0 20px 40px rgba(35, 71, 112, 0.15);
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e1f0ff, #c9e3fc);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-caption {
+      margin-top: 14px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--sapphire-deep);
+    }
+
+    .polaroid-date {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--sapphire-muted);
+      margin-top: 2px;
+    }
+
+    /* Flip Cards: Reasons Why Bhone myint han Wins */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 64px;
+    }
+
+    .flip-card {
+      height: 220px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .flip-front {
+      background: var(--white-glass);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .flip-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .flip-front h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      color: var(--sapphire-deep);
+      margin-bottom: 6px;
+    }
+
+    .flip-tap {
+      font-size: 0.75rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, #4a89dc, #2d62a8);
+      color: #ffffff;
+      transform: rotateY(180deg);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .flip-back p {
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    /* Love Letter Section */
+    .letter-box {
+      background: var(--white-glass);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 40px 34px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 64px;
+      position: relative;
+    }
+
+    .letter-greeting {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--sapphire-deep);
+      margin-bottom: 16px;
+    }
+
+    .letter-content {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: var(--sapphire);
+      white-space: pre-line;
+    }
+
+    .letter-signoff {
+      margin-top: 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    /* Reward Coupons */
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .coupon-card {
+      background: linear-gradient(135deg, #ffffff 0%, #ebf5ff 100%);
+      border: 2px dashed #8ab8ea;
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease;
+    }
+
+    .coupon-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .coupon-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .coupon-emoji {
+      font-size: 1.9rem;
+      background: #dceeff;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coupon-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--sapphire-deep);
+    }
+
+    .coupon-desc {
+      font-size: 0.88rem;
+      color: var(--sapphire-muted);
+      line-height: 1.5;
+    }
+
+    .claim-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent-blue);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .claim-btn:hover {
+      background: #3572c4;
+    }
+
+    .claim-btn.claimed {
+      background: #2b8a6e;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--sapphire-muted);
+      font-size: 0.88rem;
+      padding-top: 12px;
+    }
+
+    /* Print Styles */
+    @media print {
+      #curtain-overlay, .top-controls, #ambient-canvas, .claim-btn {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .certificate-wrapper {
+        box-shadow: none;
+        border: 2px solid #9cbce0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Opening Envelope Curtain -->
+  <div id="curtain-overlay">
+    <div class="envelope-card">
+      <div class="envelope-tag">Special Delivery For Bhone Myint Han</div>
+      <h1 class="envelope-title">A Little Blue Envelope For My Favorite Person</h1>
+      <p class="envelope-sub">Tap the royal blue seal below to open your official award and a surprise made with all my love.</p>
+      <button class="wax-seal-btn" onclick="openSurprise()">
+        <span class="heart">💙</span>
+        <span>OPEN</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Controls -->
+  <div class="top-controls">
+    <button class="ctrl-btn" onclick="launchConfetti()">
+      ✨ Celebrate
+    </button>
+    <button class="ctrl-btn" onclick="window.print()">
+      🖨️ Save / Print
+    </button>
+  </div>
+
+  <div class="container">
+    <!-- Official Award Certificate -->
+    <section class="certificate-wrapper">
+      <div class="certificate-inner">
+        <div class="crown-badge">👑</div>
+        <div class="cert-subtitle">Official Recognition of Excellence</div>
+        <h1 class="cert-title">The Best Boyfriend Award</h1>
+        <div class="cert-presented">Proudly & Lovingly Presented To</div>
+        <div class="recipient-name">Bhone Myint Han</div>
+        <p class="cert-body-text">
+          In recognition of your endless patience, warm hugs, gentle care, and the countless ways you make every ordinary day feel magical. Thank you for being my safe place, my biggest supporter, and the sweetest part of my life.
+        </p>
+
+        <div class="cert-footer">
+          <div class="sig-block">
+            <div class="sig-value">Forever Yours</div>
+            <div class="sig-label">Presented With Love</div>
+          </div>
+
+          <div class="official-seal">
+            <span>💙</span>
+            100%<br>Certified
+          </div>
+
+          <div class="sig-block">
+            <div class="sig-value">Always & Forever</div>
+            <div class="sig-label">Valid For Lifetime</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sweetest Memories Polaroids -->
+    <section>
+      <div class="section-header">
+        <div class="section-tag">Captured Moments</div>
+        <h2 class="section-title">Our Sweetest Memories</h2>
+        <p class="section-desc">Every moment with you is a treasure I keep close to my heart</p>
+      </div>
+
+      <div class="polaroid-grid">
+        <!-- Replace src="photo1.jpg" with your actual photo filename -->
+        <div class="polaroid-card">
+          <div class="photo-frame">
+            <img id="photo-0" src="first conversation.jpg" alt="Memory 1" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'420\' viewBox=\'0 0 400 420\'><defs><linearGradient id=\'g1\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0%\' stop-color=\'%23dceeff\'/><stop offset=\'100%\' stop-color=\'%23b5d6f8\'/></linearGradient></defs><rect width=\'400\' height=\'420\' fill=\'url(%23g1)\'/><text x=\'50%\' y=\'46%\' font-size=\'54\' text-anchor=\'middle\'>🩵</text><text x=\'50%\' y=\'58%\' font-family=\'sans-serif\' font-size=\'15\' fill=\'%23234770\' text-anchor=\'middle\'>Add photo1.jpg in folder</text></svg>'">
+          </div>
+          <div class="polaroid-caption">First conversation</div>
+          <div class="polaroid-date">Just when I thought that chapter had closed, you texted—and it felt like the sweetest miracle.</div>
+        </div>
+
+        <!-- Replace src="photo2.jpg" with your actual photo filename -->
+        <div class="polaroid-card">
+          <div class="photo-frame">
+            <img id="photo-1" src="holding hand.jpg" alt="Memory 2" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'420\' viewBox=\'0 0 400 420\'><defs><linearGradient id=\'g2\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0%\' stop-color=\'%23e4ebff\'/><stop offset=\'100%\' stop-color=\'%23c4d8fa\'/></linearGradient></defs><rect width=\'400\' height=\'420\' fill=\'url(%23g2)\'/><text x=\'50%\' y=\'46%\' font-size=\'54\' text-anchor=\'middle\'>☁️</text><text x=\'50%\' y=\'58%\' font-family=\'sans-serif\' font-size=\'15\' fill=\'%23234770\' text-anchor=\'middle\'>Add photo2.jpg in folder</text></svg>'">
+          </div>
+          <div class="polaroid-caption">Our First Date</div>
+          <div class="polaroid-date">Unforgettable moments</div>
+        </div>
+
+        <!-- Replace src="photo3.jpg" with your actual photo filename -->
+        <div class="polaroid-card">
+          <div class="photo-frame">
+            <img id="photo-2" src="mgmg&me.jpg" alt="Memory 3" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'420\' viewBox=\'0 0 400 420\'><defs><linearGradient id=\'g3\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0%\' stop-color=\'%23d7ecff\'/><stop offset=\'100%\' stop-color=\'%23aecff5\'/></linearGradient></defs><rect width=\'400\' height=\'420\' fill=\'url(%23g3)\'/><text x=\'50%\' y=\'46%\' font-size=\'54\' text-anchor=\'middle\'>✨</text><text x=\'50%\' y=\'58%\' font-family=\'sans-serif\' font-size=\'15\' fill=\'%23234770\' text-anchor=\'middle\'>Add photo3.jpg in folder</text></svg>'">
+          </div>
+          <div class="polaroid-caption">You & Me Always</div>
+          <div class="polaroid-date">My whole heart</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Flip Cards -->
+    <section>
+      <div class="section-header">
+        <div class="section-tag">Winning Qualities</div>
+        <h2 class="section-title">Why Bhone Myint Han Wins First Place</h2>
+        <p class="section-desc">Tap each card to reveal why you are truly one in a million</p>
+      </div>
+
+      <div class="reasons-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-icon">🛡️</div>
+              <h3>My Safe Haven</h3>
+              <span class="flip-tap">Tap to flip ↻</span>
+            </div>
+            <div class="flip-back">
+              <p>Whenever life feels overwhelming, just hearing Bhone myint han's voice calms my entire world.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-icon">🤍</div>
+              <h3>Endless Patience</h3>
+              <span class="flip-tap">Tap to flip ↻</span>
+            </div>
+            <div class="flip-back">
+              <p>You listen with your whole heart, understand my moods, and love me gently every single day.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-icon">🌟</div>
+              <h3>Purest Kindness</h3>
+              <span class="flip-tap">Tap to flip ↻</span>
+            </div>
+            <div class="flip-back">
+              <p>The little things you remember and do without being asked mean more to me than words can say.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-icon">💫</div>
+              <h3>My Best Friend</h3>
+              <span class="flip-tap">Tap to flip ↻</span>
+            </div>
+            <div class="flip-back">
+              <p>Every laugh is brighter and every moment is sweeter simply because I get to share it with Bhone myint han.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Romantic Love Letter -->
+    <section class="letter-box">
+      <div class="letter-greeting">Dearest Bhone myint han,</div>
+      <div class="letter-content">No trophy or certificate could ever truly measure how grateful I am to have you in my life. From the way you care for me to the way you make me laugh even on my hardest days, you are everything I ever wished for.
+
+Thank you for loving me the way you do, for standing by my side, and for making my world so soft, bright, and full of warmth. You will always be my #1 today, tomorrow, and always.</div>
+      <div class="letter-signoff">With all my love, always 💙</div>
+    </section>
+
+    <!-- Claimable Reward Vouchers -->
+    <section>
+      <div class="section-header">
+        <div class="section-tag">Official Winner Perks</div>
+        <h2 class="section-title">Bhone myint han's Reward Vouchers</h2>
+        <p class="section-desc">Tap to claim any prize below — redeemable anytime with zero expiration date!</p>
+      </div>
+
+      <div class="coupons-grid">
+        <div class="coupon-card">
+          <div>
+            <div class="coupon-top">
+              <div class="coupon-emoji">🍽️</div>
+              <div class="coupon-title">Dream Dinner Date</div>
+            </div>
+            <p class="coupon-desc" style="margin-top:10px;">One full dinner date at Bhone myint han's favorite restaurant, completely my treat.</p>
+          </div>
+          <button class="claim-btn" onclick="claimCoupon(this, 'Dream Dinner Date')">Claim Voucher 💙</button>
+        </div>
+
+               <div class="coupon-card">
+          <div>
+            <div class="coupon-top">
+              <div class="coupon-emoji">🌃</div>
+              <div class="coupon-title">Night Out</div>
+            </div>
+            <p class="coupon-desc" style="margin-top:10px;">One unforgettable night out together — Bhone myint han picks the vibe, destination, and late-night treats.</p>
+          </div>
+          <button class="claim-btn" onclick="claimCoupon(this, 'Night Out')">Claim Voucher 💙</button>
+        </div>
+
+
+        <div class="coupon-card">
+          <div>
+            <div class="coupon-top">
+              <div class="coupon-emoji">👑</div>
+              <div class="coupon-title">One Wish Pass</div>
+            </div>
+            <p class="coupon-desc" style="margin-top:10px;">Redeemable for one special favor, adventure, or sweet surprise of your choice.</p>
+          </div>
+          <button class="claim-btn" onclick="claimCoupon(this, 'One Wish Pass')">Claim Voucher 💙</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made exclusively with love for <strong>Bhone myint han</strong> 💙
+    </footer>
+  </div>
+
+  <script>
+    function openSurprise() {
+      document.getElementById('curtain-overlay').classList.add('opened');
+      launchConfetti();
+    }
+
+    function claimCoupon(btn, title) {
+      if (btn.classList.contains('claimed')) return;
+      btn.classList.add('claimed');
+      btn.innerHTML = `✅ Claimed! Screenshot & send to me 💙`;
+      launchConfetti();
+    }
+
+    /* Ambient Floating Hearts Canvas */
+    const canvas = document.getElementById('ambient-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let ambientParticles = [];
+    let burstParticles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const bluePalette = ['#7cb6f5', '#a3cef8', '#4a89dc', '#ffffff', '#bfd9ff'];
+
+    for (let i = 0; i < 26; i++) {
+      ambientParticles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 6 + 4,
+        speedY: Math.random() * 0.5 + 0.25,
+        speedX: (Math.random() - 0.5) * 0.4,
+        opacity: Math.random() * 0.45 + 0.15,
+        color: bluePalette[Math.floor(Math.random() * bluePalette.length)]
+      });
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 75; i++) {
+        burstParticles.push({
+          x: width / 2 + (Math.random() - 0.5) * 220,
+          y: height * 0.42,
+          vx: (Math.random() - 0.5) * 11,
+          vy: (Math.random() - 0.85) * 12,
+          size: Math.random() * 7 + 5,
+          color: bluePalette[Math.floor(Math.random() * bluePalette.length)],
+          alpha: 1,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.15
+        });
+      }
+    }
+
+    function drawHeart(x, y, size, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.3);
+      ctx.bezierCurveTo(-size, -size * 0.5, -size * 0.5, -size * 1.2, 0, -size * 0.4);
+      ctx.bezierCurveTo(size * 0.5, -size * 1.2, size, -size * 0.5, 0, size * 0.3);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      ambientParticles.forEach(p => {
+        p.y -= p.speedY;
+        p.x += p.speedX;
+        if (p.y < -20) {
+          p.y = height + 20;
+          p.x = Math.random() * width;
+        }
+        drawHeart(p.x, p.y, p.size, p.color, p.opacity);
+      });
+
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.28;
+        b.alpha -= 0.013;
+        b.rotation += b.vRot;
+
+        if (b.alpha <= 0) {
+          burstParticles.splice(i, 1);
+        } else {
+          drawHeart(b.x, b.y, b.size, b.color, b.alpha);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
